@@ -9,6 +9,8 @@ export default function AdminSidebar() {
 
     const navItems = [
         { name: 'Dashboard', path: '/admin/dashboard', icon: <LayoutDashboard size={20} /> },
+        { name: 'Members', path: '/admin/users', icon: <Users size={20} /> },
+        { name: 'Committees', path: '/admin/committees', icon: <Users size={20} /> },
         { name: 'Pages', path: '/admin/pages', icon: <File size={20} /> },
         { name: 'Blog Posts', path: '/admin/posts', icon: <FileText size={20} /> },
         { name: 'Events', path: '/admin/events', icon: <Calendar size={20} /> },

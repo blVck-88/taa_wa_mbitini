@@ -17,7 +17,7 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/admin/dashboard', function () {
         return Inertia::render('Dashboard');
-    })->middleware(['verified'])->name('admin.dashboard');
+    })->middleware(['verified'])->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -27,9 +27,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/comments', [\App\Http\Controllers\CommentController::class, 'store'])->name('comments.store');
     Route::delete('/comments/{comment}', [\App\Http\Controllers\CommentController::class, 'destroy'])->name('comments.destroy');
     Route::post('/reactions', [\App\Http\Controllers\ReactionController::class, 'toggle'])->name('reactions.toggle');
+
+    // Secure Member Directory
+    Route::get('/directory', [\App\Http\Controllers\DirectoryController::class, 'index'])->name('directory.index');
 });
 
 // Community Features Public Routes
+Route::get('/committees', [\App\Http\Controllers\CommitteeController::class, 'index'])->name('committees.index');
 Route::get('/blog', [\App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [\App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 Route::get('/events', [\App\Http\Controllers\EventController::class, 'index'])->name('events.index');
@@ -38,6 +42,8 @@ Route::get('/announcements', [\App\Http\Controllers\AnnouncementController::clas
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth', 'verified'])->name('admin.')->group(function () {
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+    Route::resource('committees', \App\Http\Controllers\Admin\CommitteeController::class);
     Route::resource('posts', \App\Http\Controllers\Admin\PostController::class);
     Route::resource('events', \App\Http\Controllers\Admin\EventController::class);
     Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class);

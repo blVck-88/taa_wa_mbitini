@@ -29,6 +29,11 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'phone_number' => fake()->phoneNumber(),
+            'village_or_location' => fake()->randomElement(['Mbitini Central', 'Kisasi', 'Mosa', 'Mwanyani', 'Kwa Vonza']),
+            'occupation_or_skills' => fake()->randomElement(['Farmer', 'Teacher', 'Nurse', 'Business Owner', 'Carpenter', 'Mechanic', 'Student']),
+            'bio' => fake()->optional(0.7)->sentence(10),
+            'is_public' => fake()->boolean(80), // 80% chance of being public
         ];
     }
 
