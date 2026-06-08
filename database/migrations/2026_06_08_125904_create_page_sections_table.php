@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('page_sections', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('page_id')->constrained()->cascadeOnDelete();
+            $table->string('section_type');
+            $table->integer('sort_order')->default(0);
+            $table->json('settings_json')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

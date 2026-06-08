@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
+            $table->string('site_name')->nullable();
+            $table->string('tagline')->nullable();
+            $table->string('logo')->nullable();
+            $table->string('favicon')->nullable();
+            $table->string('primary_color')->nullable();
+            $table->string('secondary_color')->nullable();
+            $table->string('font_family')->nullable();
+            $table->text('footer_text')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('layouts', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->string('thumbnail')->nullable();
+            $table->json('config_json')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

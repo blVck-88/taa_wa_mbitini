@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('gallery_images', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('gallery_id')->constrained()->cascadeOnDelete();
+            $table->string('image');
+            $table->string('caption')->nullable();
             $table->timestamps();
         });
     }
