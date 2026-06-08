@@ -29,11 +29,14 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $settingsService = app(\App\Services\SettingsService::class);
+
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
             ],
+            'global_settings' => $settingsService->getSettings(),
         ];
     }
 }
