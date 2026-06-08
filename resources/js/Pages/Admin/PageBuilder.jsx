@@ -54,15 +54,15 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
 
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 flex gap-6">
-                    
+
                     {/* Main Canvas */}
                     <div className="flex-1 space-y-6">
                         <div className="bg-white p-6 shadow-sm sm:rounded-lg">
                             <form onSubmit={handleSave}>
                                 <div className="mb-6">
                                     <label className="block text-sm font-medium text-gray-700">Page Title</label>
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                                         value={data.title}
                                         onChange={e => setData('title', e.target.value)}
@@ -76,8 +76,8 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
                                                 <h3 className="font-bold text-gray-700 uppercase text-sm tracking-wider">
                                                     {section.section_type} Block
                                                 </h3>
-                                                <button 
-                                                    type="button" 
+                                                <button
+                                                    type="button"
                                                     onClick={() => removeSection(index)}
                                                     className="text-red-500 text-sm hover:underline"
                                                 >
@@ -88,15 +88,15 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
                                             {/* Dynamic Settings Fields based on section type */}
                                             {section.section_type === 'hero' && (
                                                 <div className="space-y-3">
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         placeholder="Hero Title"
                                                         className="block w-full rounded-md border-gray-300 shadow-sm"
                                                         value={section.settings_json?.title || ''}
                                                         onChange={(e) => updateSectionSetting(index, 'title', e.target.value)}
                                                     />
-                                                    <input 
-                                                        type="text" 
+                                                    <input
+                                                        type="text"
                                                         placeholder="Hero Subtitle"
                                                         className="block w-full rounded-md border-gray-300 shadow-sm"
                                                         value={section.settings_json?.subtitle || ''}
@@ -108,8 +108,8 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
                                             {section.section_type === 'text' && (
                                                 <div className="mt-2">
                                                     <label className="block text-sm font-medium text-gray-700 mb-2">Rich Text Content</label>
-                                                    <TiptapEditor 
-                                                        content={section.settings_json?.content || ''} 
+                                                    <TiptapEditor
+                                                        content={section.settings_json?.content || ''}
                                                         onChange={(html) => updateSectionSetting(index, 'content', html)}
                                                     />
                                                 </div>
@@ -119,8 +119,8 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
                                 </div>
 
                                 <div className="mt-6 flex justify-end">
-                                    <button 
-                                        type="submit" 
+                                    <button
+                                        type="submit"
                                         className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700"
                                     >
                                         Save Page
@@ -134,19 +134,19 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
                     <div className="w-64 shrink-0 space-y-4">
                         <div className="bg-white p-4 shadow-sm sm:rounded-lg">
                             <h3 className="font-bold text-gray-800 mb-4">Add Blocks</h3>
-                            <button 
+                            <button
                                 onClick={() => addSection('hero')}
                                 className="w-full text-left px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md mb-2 transition-colors"
                             >
                                 + Hero Banner
                             </button>
-                            <button 
+                            <button
                                 onClick={() => addSection('text')}
                                 className="w-full text-left px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md mb-2 transition-colors"
                             >
                                 + Text Content
                             </button>
-                            <button 
+                            <button
                                 onClick={() => alert('Coming soon!')}
                                 className="w-full text-left px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors opacity-50"
                             >
@@ -157,6 +157,6 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
 
                 </div>
             </div>
-        </AuthenticatedLayout>
+        </AdminLayout>
     );
 }

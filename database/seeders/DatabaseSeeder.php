@@ -13,11 +13,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Call the roles seeder first
+        $this->call(RolesAndPermissionsSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Create the Super Admin user
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@taawambitini.com'],
+            [
+                'name' => 'System Administrator',
+                'password' => bcrypt('password'), // default password
+            ]
+        );
+
+        // Assign the role
+        if (!$admin->hasRole('Super Admin')) {
+            $admin->assignRole('Super Admin');
+        }
     }
 }

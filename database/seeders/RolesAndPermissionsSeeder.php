@@ -15,10 +15,16 @@ class RolesAndPermissionsSeeder extends Seeder
         // Reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // Create roles
-        $superAdmin = \Spatie\Permission\Models\Role::create(['name' => 'Super Admin']);
-        $contentManager = \Spatie\Permission\Models\Role::create(['name' => 'Content Manager']);
-        $editor = \Spatie\Permission\Models\Role::create(['name' => 'Editor']);
-        $viewer = \Spatie\Permission\Models\Role::create(['name' => 'Viewer']);
+        // Create roles and assign existing permissions
+        $role1 = \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Super Admin']);
+        // gets all permissions via Gate::before rule; see AuthServiceProvider
+
+        $role2 = \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Content Manager']);
+        // If you had permissions to sync: $role2->syncPermissions([...]);
+
+        $role3 = \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Editor']);
+        // $role3->syncPermissions([...]);
+
+        $role4 = \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'Viewer']);
     }
 }
