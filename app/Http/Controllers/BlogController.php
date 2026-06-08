@@ -25,11 +25,25 @@ class BlogController extends Controller
             ->where('status', 'published')
             ->firstOrFail();
 
-        // Load comments/reactions here later when we implement them fully
-        // $post->load(['comments' => function($q) { $q->where('is_approved', true); }]);
+        // Eager load approved comments and their authors
+        $post->load(['comments' => function($query) {
+            $query->where('is_approved', true)
+                  ->orderBy('created_at', 'desc')
+                  ->with('user:id,name');
+        }]);
+
+        // Eager load reactions
+        $post->load('reactions');
+
+        // We can pass the current user's reaction types for the frontend to highlight buttons
+        $userReactions = [];
+        if (auth()->check()) {
+            $userReactions = $post->reactions->where('user_id', auth()->id())->pluck('type')->toArray();
+        }
 
         return Inertia::render('Public/Blog/Show', [
             'post' => $post,
+            'userReactions' => $userReactions,
         ]);
     }
 }

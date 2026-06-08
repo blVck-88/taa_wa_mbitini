@@ -1,8 +1,10 @@
 import React from 'react';
 import { Head, Link } from '@inertiajs/react';
 import DynamicLayout from '@/Layouts/DynamicLayout';
+import ReactionButtons from '@/Components/CMS/ReactionButtons';
+import CommentsSection from '@/Components/CMS/CommentsSection';
 
-export default function Show({ post }) {
+export default function Show({ post, userReactions = [] }) {
     return (
         <DynamicLayout>
             <Head title={post.title} />
@@ -14,8 +16,20 @@ export default function Show({ post }) {
 
                 <header className="mb-10 text-center">
                     <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">{post.title}</h1>
-                    <div className="text-gray-500">
-                        Published on {new Date(post.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+                    <div className="text-gray-500 flex flex-col items-center justify-center gap-4">
+                        <span>Published on {new Date(post.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        
+                        {/* Top Reactions */}
+                        {post.allow_reactions && (
+                            <div className="mt-2 inline-block bg-white p-2 rounded-full shadow-sm border border-gray-100">
+                                <ReactionButtons 
+                                    modelId={post.id} 
+                                    modelType="App\Models\Post" 
+                                    reactions={post.reactions || []} 
+                                    userReactions={userReactions}
+                                />
+                            </div>
+                        )}
                     </div>
                 </header>
 
@@ -34,19 +48,14 @@ export default function Show({ post }) {
 
                 <hr className="my-12 border-gray-200" />
 
-                {/* Engagement Section Placeholder */}
-                <section className="max-w-3xl mx-auto">
-                    {post.allow_reactions && (
-                        <div className="mb-8 p-4 bg-gray-50 rounded-lg text-center">
-                            <span className="text-gray-500 italic">Reactions module coming soon...</span>
-                        </div>
-                    )}
-
+                {/* Engagement Section */}
+                <section className="max-w-3xl mx-auto space-y-8">
                     {post.allow_comments && (
-                        <div className="p-6 bg-white shadow-sm rounded-lg border border-gray-100">
-                            <h3 className="text-2xl font-bold mb-4">Comments</h3>
-                            <p className="text-gray-500 italic text-center py-8">Comments module coming soon...</p>
-                        </div>
+                        <CommentsSection 
+                            modelId={post.id} 
+                            modelType="App\Models\Post" 
+                            comments={post.comments || []} 
+                        />
                     )}
                 </section>
             </article>
