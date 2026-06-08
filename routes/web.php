@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
 
 // Community Features Public Routes
 Route::get('/blog', [\App\Http\Controllers\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [\App\Http\Controllers\BlogController::class, 'show'])->name('blog.show');
 Route::get('/events', [\App\Http\Controllers\EventController::class, 'index'])->name('events.index');
 Route::get('/documents', [\App\Http\Controllers\DocumentController::class, 'index'])->name('documents.index');
 Route::get('/announcements', [\App\Http\Controllers\AnnouncementController::class, 'index'])->name('announcements.index');
@@ -40,3 +41,6 @@ Route::prefix('admin')->middleware(['auth', 'verified'])->name('admin.')->group(
 });
 
 require __DIR__.'/auth.php';
+
+// CMS Catch-all Route (Must be at the very bottom)
+Route::get('/{slug}', [\App\Http\Controllers\PageController::class, 'show'])->name('page.show');
