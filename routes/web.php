@@ -30,4 +30,13 @@ Route::get('/events', [\App\Http\Controllers\EventController::class, 'index'])->
 Route::get('/documents', [\App\Http\Controllers\DocumentController::class, 'index'])->name('documents.index');
 Route::get('/announcements', [\App\Http\Controllers\AnnouncementController::class, 'index'])->name('announcements.index');
 
+// Admin Routes
+Route::prefix('admin')->middleware(['auth', 'verified'])->name('admin.')->group(function () {
+    Route::resource('posts', \App\Http\Controllers\Admin\PostController::class);
+    Route::resource('events', \App\Http\Controllers\Admin\EventController::class);
+    Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class);
+    Route::resource('pages', \App\Http\Controllers\Admin\PageController::class);
+    Route::resource('announcements', \App\Http\Controllers\Admin\AnnouncementController::class);
+});
+
 require __DIR__.'/auth.php';

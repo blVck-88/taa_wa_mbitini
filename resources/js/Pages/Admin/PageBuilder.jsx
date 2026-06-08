@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import AdminLayout from '@/Layouts/AdminLayout';
 import TiptapEditor from '@/Components/CMS/TiptapEditor';
 
 export default function PageBuilder({ auth, page = { title: 'New Page', sections: [] } }) {
@@ -38,17 +38,19 @@ export default function PageBuilder({ auth, page = { title: 'New Page', sections
 
     const handleSave = (e) => {
         e.preventDefault();
-        // In a real app, this posts to a specific route
-        // post(route('admin.pages.store'));
-        alert('Page sections ready to save to database!');
+        if (page.id) {
+            put(route('admin.pages.update', page.id));
+        } else {
+            post(route('admin.pages.store'));
+        }
     };
 
     return (
-        <AuthenticatedLayout
+        <AdminLayout
             user={auth.user}
             header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Page Builder: {data.title}</h2>}
+            title="Page Builder"
         >
-            <Head title="Page Builder" />
 
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 flex gap-6">
