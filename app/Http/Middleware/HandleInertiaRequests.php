@@ -37,6 +37,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'global_settings' => $settingsService->getSettings(),
+            'global_theme' => config('cms.theme'),
         ];
     }
 }

@@ -2,12 +2,12 @@ import React from 'react';
 import { usePage } from '@inertiajs/react';
 
 export default function DynamicLayout({ children }) {
-    const { global_settings } = usePage().props;
+    const { global_theme } = usePage().props;
 
-    // Fallback defaults if settings aren't set
-    const primaryColor = global_settings?.primary_color || '#0d6efd';
-    const secondaryColor = global_settings?.secondary_color || '#198754';
-    const fontFamily = global_settings?.font_family || 'Poppins, sans-serif';
+    // Use .env derived global theme
+    const primaryColor = global_theme?.primary_color || '#0d6efd';
+    const secondaryColor = global_theme?.secondary_color || '#198754';
+    const fontFamily = global_theme?.font_family || 'Poppins, sans-serif';
 
     const dynamicStyles = {
         '--primary-color': primaryColor,
