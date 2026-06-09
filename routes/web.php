@@ -30,6 +30,10 @@ Route::middleware('auth')->group(function () {
 
     // Secure Member Directory
     Route::get('/directory', [\App\Http\Controllers\DirectoryController::class, 'index'])->name('directory.index');
+
+    // User Blog Creation
+    Route::get('/blog/create', [\App\Http\Controllers\BlogController::class, 'create'])->name('blog.create');
+    Route::post('/blog', [\App\Http\Controllers\BlogController::class, 'store'])->name('blog.store');
 });
 
 // Community Features Public Routes
@@ -42,6 +46,11 @@ Route::get('/announcements', [\App\Http\Controllers\AnnouncementController::clas
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth', 'verified'])->name('admin.')->group(function () {
+    Route::get('/', function () {
+        return redirect()->route('dashboard');
+    });
+    Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+    Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
     Route::resource('committees', \App\Http\Controllers\Admin\CommitteeController::class);
     Route::resource('posts', \App\Http\Controllers\Admin\PostController::class);

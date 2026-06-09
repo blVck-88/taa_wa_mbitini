@@ -1,0 +1,64 @@
+# Taa Wa Mbitini - Feature Implementation Audit
+
+Below is a comprehensive list of all features currently built into the codebase, categorized by their completion status.
+
+## ✅ FULLY IMPLEMENTED FEATURES
+
+### 1. User Authentication & Profiles
+*   **Registration & Login:** Standard Laravel Breeze authentication.
+*   **Extended User Profiles:** Custom fields including Phone Number, Village/Location, Occupation/Skills, Bio, and a Privacy Toggle (`is_public`).
+*   **Profile Management:** Users can update their information and change passwords.
+
+### 2. CMS & Page Builder
+*   **Dynamic Routing:** Catch-all route `/{slug}` handles rendering custom pages.
+*   **Admin Page Builder:** Admins can create pages, assign layouts, and add structured page sections (Text, Hero Banners, etc.).
+*   **Page Layouts:** Support for multiple page templates.
+
+### 3. Community Blog & User Posts
+*   **Admin Post Management:** Full CRUD operations for blog posts in the admin panel.
+*   **Public Blog View:** Paginated blog index and detailed post view.
+*   **User Post Creation:** Logged-in users can write and style their own posts using the TipTap rich-text editor.
+*   **Admin Settings Toggle:** The ability for users to create posts can be toggled on/off by the admin.
+
+### 4. Interactive Engagement (Comments & Reactions)
+*   **Polymorphic Comments:** Users can comment on Posts, Pages, or any other content type.
+*   **Reactions System:** Users can "Like", "Heart", or "Clap" on content. The system prevents duplicates and allows switching reaction types seamlessly.
+
+### 5. Secure Member Directory
+*   **Directory Listing:** Logged-in users can view a directory of other community members.
+*   **Privacy Controls:** Only users who have toggled `is_public` to true are visible in the directory.
+
+### 6. Global Site Settings
+*   **Global Navigation:** Top-level navigation bar for seamless routing across the site.
+*   **Admin Configuration:** Admins can update site name, tagline, branding colors, fonts, and feature toggles from the dashboard.
+
+---
+
+## 🚧 PARTIALLY IMPLEMENTED FEATURES
+
+These modules have their underlying database tables and basic Admin CRUD controllers built, but still lack fully fleshed-out public views or advanced functionality.
+
+### 1. Committees Module
+*   **Current State:** `CommitteeController` exists in the Admin panel.
+*   **Missing/Next Steps:** 
+    *   Public committee directory page.
+    *   Committee detail pages showing assigned members and roles.
+    *   UI to assign users to specific committees.
+
+### 2. Events & Calendar Module
+*   **Current State:** Basic Admin CRUD exists (`EventController`). Database table handles event dates and locations.
+*   **Missing/Next Steps:**
+    *   Public calendar view for upcoming events.
+    *   RSVP or attendance tracking functionality.
+
+### 3. Documents Repository
+*   **Current State:** Admin CRUD exists for uploading documents (`DocumentController`).
+*   **Missing/Next Steps:**
+    *   Categorized public repository for users to download forms or minutes.
+    *   Download tracking or restricted access controls (e.g., "Members Only" documents).
+
+### 4. Announcements / Alerts
+*   **Current State:** Controller and database structure exists.
+*   **Missing/Next Steps:**
+    *   Integration into the user dashboard to show unread announcements.
+    *   Homepage alert banners for critical community updates.

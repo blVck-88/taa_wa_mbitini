@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutDashboard, FileText, Image as ImageIcon, Calendar, File, Settings, Megaphone } from 'lucide-react';
+import { LayoutDashboard, FileText, Image as ImageIcon, Calendar, File, Settings, Megaphone, Users } from 'lucide-react';
 
 export default function AdminSidebar() {
     const { url } = usePage();

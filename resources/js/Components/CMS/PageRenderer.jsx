@@ -1,11 +1,14 @@
 import React from 'react';
 import HeroBlock from './Blocks/HeroBlock';
 import TextBlock from './Blocks/TextBlock';
+import GalleryBlock from './Blocks/GalleryBlock';
+import VideoBlock from './Blocks/VideoBlock';
 
 const BlockMap = {
     'hero': HeroBlock,
     'text': TextBlock,
-    // other blocks will be added here
+    'gallery': GalleryBlock,
+    'video': VideoBlock,
 };
 
 export default function PageRenderer({ sections }) {

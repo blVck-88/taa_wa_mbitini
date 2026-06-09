@@ -11,7 +11,7 @@ class PageController extends Controller
     public function show($slug)
     {
         $page = Page::where('slug', $slug)
-            ->where('is_published', true)
+            ->where('status', 'published')
             ->with(['sections' => function($query) {
                 $query->orderBy('sort_order');
             }])

@@ -1,16 +1,28 @@
 import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import DynamicLayout from '@/Layouts/DynamicLayout';
 
-export default function Index({ posts }) {
+export default function Index({ posts, allowUserPosts }) {
+    const { auth } = usePage().props;
+
     return (
         <DynamicLayout>
             <Head title="Community Blog" />
             
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div className="text-center mb-12">
+                <div className="text-center mb-12 relative">
                     <h1 className="text-4xl font-bold text-gray-900 mb-4" style={{ fontFamily: 'var(--font-family)' }}>Community Blog</h1>
                     <p className="text-xl text-gray-600">Stay updated with the latest news and announcements.</p>
+                    {allowUserPosts && auth?.user && (
+                        <div className="mt-6 md:absolute md:top-0 md:right-0 md:mt-0">
+                            <Link 
+                                href={route('blog.create')} 
+                                className="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 transition"
+                            >
+                                + Create Post
+                            </Link>
+                        </div>
+                    )}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

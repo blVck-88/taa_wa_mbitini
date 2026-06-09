@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use App\Services\MediaService;
+use Illuminate\Http\UploadedFile;
 
 class PageController extends Controller
 {
@@ -58,18 +60,39 @@ class PageController extends Controller
             $page = Page::create([
                 'title' => $validated['title'],
                 'slug' => $validated['slug'],
-                'is_published' => $validated['is_published'] ?? false,
+                'status' => (!empty($validated['is_published']) && $validated['is_published']) ? 'published' : 'draft',
                 'allow_comments' => $validated['allow_comments'] ?? true,
                 'allow_reactions' => $validated['allow_reactions'] ?? true,
             ]);
 
             if (isset($validated['sections'])) {
+                $mediaService = app(MediaService::class);
                 foreach ($validated['sections'] as $index => $section) {
+                    $settings = $section['settings_json'] ?? [];
+                    
+                    // Handle image uploads for gallery blocks
+                    if ($section['section_type'] === 'gallery' && isset($settings['images']) && is_array($settings['images'])) {
+                        $processedImages = [];
+                        foreach ($settings['images'] as $image) {
+                            if ($image instanceof UploadedFile) {
+                                $processedImages[] = $mediaService->uploadImage($image, 'gallery');
+                            } elseif (is_string($image)) {
+                                $processedImages[] = $image;
+                            }
+                        }
+                        $settings['images'] = $processedImages;
+                    }
+
+                    // Handle image uploads for hero blocks
+                    if ($section['section_type'] === 'hero' && isset($settings['background_image']) && $settings['background_image'] instanceof UploadedFile) {
+                        $settings['background_image'] = $mediaService->uploadImage($settings['background_image'], 'hero');
+                    }
+
                     PageSection::create([
                         'page_id' => $page->id,
                         'section_type' => $section['section_type'],
                         'sort_order' => $index,
-                        'settings_json' => $section['settings_json'] ?? []
+                        'settings_json' => $settings
                     ]);
                 }
             }
@@ -83,6 +106,9 @@ class PageController extends Controller
         $page->load(['sections' => function($query) {
             $query->orderBy('sort_order');
         }]);
+
+        // Convert the database status to a boolean for the React form
+        $page->is_published = $page->status === 'published';
 
         return Inertia::render('Admin/PageBuilder', [
             'page' => $page
@@ -105,7 +131,7 @@ class PageController extends Controller
             $page->update([
                 'title' => $validated['title'],
                 'slug' => $validated['slug'],
-                'is_published' => $validated['is_published'] ?? false,
+                'status' => (!empty($validated['is_published']) && $validated['is_published']) ? 'published' : 'draft',
                 'allow_comments' => $validated['allow_comments'] ?? true,
                 'allow_reactions' => $validated['allow_reactions'] ?? true,
             ]);
@@ -114,12 +140,33 @@ class PageController extends Controller
             $page->sections()->delete();
 
             if (isset($validated['sections'])) {
+                $mediaService = app(MediaService::class);
                 foreach ($validated['sections'] as $index => $section) {
+                    $settings = $section['settings_json'] ?? [];
+                    
+                    // Handle image uploads for gallery blocks
+                    if ($section['section_type'] === 'gallery' && isset($settings['images']) && is_array($settings['images'])) {
+                        $processedImages = [];
+                        foreach ($settings['images'] as $image) {
+                            if ($image instanceof UploadedFile) {
+                                $processedImages[] = $mediaService->uploadImage($image, 'gallery');
+                            } elseif (is_string($image)) {
+                                $processedImages[] = $image;
+                            }
+                        }
+                        $settings['images'] = $processedImages;
+                    }
+
+                    // Handle image uploads for hero blocks
+                    if ($section['section_type'] === 'hero' && isset($settings['background_image']) && $settings['background_image'] instanceof UploadedFile) {
+                        $settings['background_image'] = $mediaService->uploadImage($settings['background_image'], 'hero');
+                    }
+
                     PageSection::create([
                         'page_id' => $page->id,
                         'section_type' => $section['section_type'],
                         'sort_order' => $index,
-                        'settings_json' => $section['settings_json'] ?? []
+                        'settings_json' => $settings
                     ]);
                 }
             }

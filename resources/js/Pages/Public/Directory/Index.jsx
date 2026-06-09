@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Head, router, Link } from '@inertiajs/react';
 import DynamicLayout from '@/Layouts/DynamicLayout';
-import { Search, MapPin, Briefcase, Phone } from 'lucide-react';
+import { Search, MapPin, Briefcase, Phone, Users } from 'lucide-react';
 
 export default function Index({ users, filters }) {
     const [search, setSearch] = useState(filters.search || '');

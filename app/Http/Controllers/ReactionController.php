@@ -19,13 +19,18 @@ class ReactionController extends Controller
         $existingReaction = Reaction::where('user_id', Auth::id())
             ->where('reactionable_id', $validated['reactionable_id'])
             ->where('reactionable_type', $validated['reactionable_type'])
-            ->where('type', $validated['type'])
             ->first();
 
         if ($existingReaction) {
-            // Remove the reaction if it already exists
-            $existingReaction->delete();
-            return back()->with('success', 'Reaction removed.');
+            if ($existingReaction->type === $validated['type']) {
+                // Remove the reaction if it's the exact same type
+                $existingReaction->delete();
+                return back()->with('success', 'Reaction removed.');
+            } else {
+                // Switch the reaction type if it's different
+                $existingReaction->update(['type' => $validated['type']]);
+                return back()->with('success', 'Reaction updated.');
+            }
         } else {
             // Add the reaction
             Reaction::create([
